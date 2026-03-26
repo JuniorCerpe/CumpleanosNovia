@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños Annie 💖</title>
+
+<src="foto1.jpg" rel="icon" type="image/x-icon">
+<style>
+:root{
+  --pink:#ff4d6d;
+  --soft:#ff8fab;
+  --bg1:#ff758c;
+  --bg2:#ff7eb3;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, var(--bg1), var(--bg2));
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.container {
+  padding: 40px 20px;
+  max-width: 850px;
+  margin: auto;
+}
+
+h1 {
+  font-size: 3.2em;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  animation: fadeIn 1.5s ease;
+}
+
+.subtitle {
+  font-size: 1.3em;
+  opacity: 0.9;
+  margin-bottom: 25px;
+}
+
+button {
+  padding: 14px 35px;
+  border: none;
+  border-radius: 40px;
+  background: linear-gradient(45deg, var(--pink), var(--soft));
+  color: white;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+}
+
+.carta {
+  margin-top: 35px;
+  background: rgba(255,255,255,0.12);
+  padding: 30px;
+  border-radius: 25px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+  display: none;
+  text-align: left;
+  line-height: 1.8;
+  font-size: 1.05em;
+}
+
+/* GALERIA RESPONSIVE */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: white;
+  margin-left: 4px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%,50%,100% { opacity: 1; }
+  25%,75% { opacity: 0; }
+}
+
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.heart {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: var(--pink);
+  transform: rotate(45deg);
+  animation: floatUp 6s linear infinite;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: var(--pink);
+  border-radius: 50%;
+}
+
+.heart::before { top: -9px; }
+.heart::after { left: -9px; }
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+  100% { transform: translateY(-900px) rotate(45deg); opacity: 0; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🎂 Feliz Cumpleaños Mi Princesa Annie 💖</h1>
+  <div class="subtitle">Celebrando tus 20 años llenos de amor, sueños y felicidad con tú familia y conmigo ✨</div>
+
+  <button onclick="toggleCarta()" id="btnCarta">Abrir carta 💌</button>
+  <button onclick="controlMusica()" id="btnMusic">🔊 Música</button>
+  
+  <div id="carta" class="carta"></div>
+</div>
+
+
+<script>
+const cartaTexto = `Mi querida y amada Annie 💖\n\nHoy es un día muy especial, porque celebramos tu vida… y sinceramente, no sabes lo feliz que me hace poder compartir este momento contigo.\n\nDesde que llegaste a mi vida, todo cambió. Tus sonrisas, tu forma de ser, tu manera de hacerme sentir… todo en ti es simplemente perfecto para mí.\n\nHoy cumples 20 años, y solo puedo desear que este nuevo capítulo esté lleno de felicidad, sueños cumplidos y momentos hermosos.\n\nQuiero que sepas que eres una persona increíble, fuerte, hermosa y única. Nunca dudes de lo mucho que vales.\n\nGracias por cada momento, por cada risa, por cada abrazo… y por hacerme tan feliz.\n\nPrometo estar contigo, apoyarte y quererte cada día más.\n\nEn la vida siempre seras la mujer de mis sueños que prometo cuidarte y respetarte mucho mi corazon de fresa\n\nFeliz cumpleaños mi amor 🎉💖\n\nCon todo mi amor y admiración por ti mi preciosa 💕`;
+
+
+let escribiendo = false;
+
+function escribirTexto(elemento, texto, velocidad = 25) {
+  let i = 0;
+  escribiendo = true;
+  elemento.innerHTML = '';
+
+  function escribir() {
+    if (i < texto.length) {
+      elemento.innerHTML = texto.substring(0, i+1).replace(/\n/g, '<br>') + '<span class="cursor"></span>';
+      i++;
+
+      let delay = velocidad;
+      if (texto[i] === '.' || texto[i] === ',') delay = 180;
+
+      setTimeout(escribir, delay);
+    } else {
+      elemento.innerHTML = texto.replace(/\n/g, '<br>');
+      escribiendo = false;
+    }
+  }
+
+  escribir();
+}
+
+
+
+function controlMusica(){
+  const btn = document.getElementById('btnMusic');
+  if(audio.paused){
+    audio.play();
+    btn.textContent = '🔊 Música ON';
+  }else{
+    audio.pause();
+    btn.textContent = '🔇 Música OFF';
+  }
+}
+
+function toggleCarta() {
+  const carta = document.getElementById('carta');
+  const btn = document.getElementById('btnCarta');
+
+  if (carta.style.display === 'none' || carta.style.display === '') {
+    carta.style.display = 'block';
+    btn.textContent = 'Cerrar carta 💌';
+    escribirTexto(carta, cartaTexto);
+  } else {
+    if (!escribiendo) {
+      carta.style.display = 'none';
+      btn.textContent = 'Abrir carta 💌';
+    }
+  }
+}
+
+function crearCorazon() {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.style.left = Math.random() * window.innerWidth + 'px';
+  heart.style.top = '100vh';
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(crearCorazon, 300);
+// Música romántica 🎵
+const audio = new Audio('musica.mp3');
+audio.loop = true;
+
+// Intentar reproducir al primer clic (política de navegadores)
+setInterval(crearCorazon, 300);
+</script>
+
+<!-- Galería Polaroid -->
+<div style="margin-top:50px; text-align:center;">
+  <h2 style="font-weight:600;">Nuestros recuerdos 📸</h2>
+  <div class="galeria">
+    <div class="polaroid">
+      <img src="foto1.jpg" alt="foto1">
+      <p>💖 Un momento especial 💖</p>
+    </div>
+    <div class="polaroid">
+      <img src="foto2.jpg" alt="foto2">
+      <p>💖✨ Contigo todo es mejor 💖✨</p>
+    </div>
+    <div class="polaroid">
+      <img src="foto3.jpg" alt="foto3">
+      <p>💖 Te amo con todo mi corazón, eres todo para mi porque serás mi futura esposa y contigo en un tiempo inesperado y con la bendicion de Dios tendremos una familia, asi que disfruta tu cumpleaños❤️
+        Sabes que lo importante es estar juntos y llevarnos de lo mejor esta relación,
+        y que Dios nos bendiga siempre y que cumplamos muchos años más juntos, te amo mi princesa ❤️
+      </p>
+    </div>
+  </div>
+</div>
+
+<style>
+.galeria {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.polaroid {
+  background: white;
+  padding: 10px;
+  width: 260px;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  transform: rotate(-2deg);
+  transition: 0.3s;
+  color: #333;
+}
+
+.polaroid:nth-child(2) { transform: rotate(2deg); }
+.polaroid:nth-child(3) { transform: rotate(-1deg); }
+
+.polaroid:hover {
+  transform: scale(1.08) rotate(0deg);
+}
+
+.polaroid img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.polaroid p {
+  text-align: center;
+  margin-top: 10px;
+  font-weight: 500;
+}
+</style>
+</body>
+
+</html>
+
+
+
+
+
+
+
